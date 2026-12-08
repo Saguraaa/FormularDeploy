@@ -26,8 +26,10 @@ OCR 沿用导出配置中的字符字典和原模型的 BGR 缩放、归一化�
 | ONNX Runtime | 1.32.0 |
 | OpenCV | 5.0.0.93 |
 | NumPy | 2.2.6 |
-| Pillow | 12.3.0 |
+| Pillow | 13.0.0（最终浏览器验收） |
 | PyYAML | 6.0.2 |
 | pytest | 9.2.0 |
 
 PyTorch 的安装版本包含 CUDA 支持，部署仍按 CPU 配置运行。
+
+首次浏览器验收时，Ultralytics 自动在本项目 `.venv` 中安装了 `pi-heif 1.4.0` 和 `Pillow 13.0.0`。原训练环境的 Pillow 仍为 12.3.0，路径为 `D:/conda/envs/labelstudioml/Lib/site-packages/PIL/`。随后已在检测器首次导入 Ultralytics 前设置 `YOLO_AUTOINSTALL=false`，重启并确认实际 `AUTOINSTALL` 为 False。最终行为测试和浏览器验收均在该修复后通过；将来依赖应显式安装，不由推理过程自动安装。

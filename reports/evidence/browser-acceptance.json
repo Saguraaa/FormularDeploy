@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "job_id": "0e7e0611-10d3-414f-bafb-168edcd6dec5",
+  "downloads": [
+    "E:\\impfile\\imp\\DeepLearning\\ModelDeployment\\outputs\\browser-result.json",
+    "E:\\impfile\\imp\\DeepLearning\\ModelDeployment\\outputs\\browser-result.csv",
+    "E:\\impfile\\imp\\DeepLearning\\ModelDeployment\\outputs\\browser-result.zip"
+  ],
+  "errors": [],
+  "checked": [
+    "example dual OCR",
+    "shared boxes",
+    "JSON CSV ZIP",
+    "feedback",
+    "upload 103.jpg",
+    "stale result invalidation",
+    "invalid image disabled"
+  ],
+  "timings": {
+    "load_ms": 3088.692199999059,
+    "warmup_ms": 1892.981699998927,
+    "detection_ms": 42.78689999773633,
+    "ocr_ms": {
+      "fp32": 1151.985100001184,
+      "int8": 1200.8120000027702
+    },
+    "processing_ms": 2398.5060999984853,
+    "description": "耗时单位为毫秒。加载和预热仅记录本次调用发生的操作；检测和 OCR 各自计时，OCR 包含预处理、推理与解码。处理总耗时包含检测、裁切、OCR 和判题，不包含加载、预热或等待推理锁。"
+  }
+}

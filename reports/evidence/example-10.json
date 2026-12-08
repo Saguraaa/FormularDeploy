@@ -1,0 +1,944 @@
+{
+  "job_id": "0e7e0611-10d3-414f-bafb-168edcd6dec5",
+  "image": {
+    "width": 600,
+    "height": 800
+  },
+  "detector": {
+    "model": "Y2-geometry-2",
+    "filename": "yolo.pt",
+    "device": "cpu",
+    "conf": 0.5,
+    "imgsz": 640,
+    "count": 25
+  },
+  "models": [
+    {
+      "id": "fp32",
+      "label": "FP32",
+      "model_bytes": 76523090,
+      "provider": "CPUExecutionProvider",
+      "formulas": [
+        {
+          "id": 1,
+          "bbox": [
+            407,
+            89,
+            556,
+            150
+          ],
+          "detection_confidence": 0.831692636013031,
+          "ocr_confidence": 0.8944080417806451,
+          "raw_text": "6/8-3/8=2/8",
+          "normalized_text": "6/8-3/8=2/8",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "3/8",
+          "right_value": "1/4",
+          "reason": null
+        },
+        {
+          "id": 2,
+          "bbox": [
+            210,
+            91,
+            353,
+            155
+          ],
+          "detection_confidence": 0.8264661431312561,
+          "ocr_confidence": 0.9932189041917975,
+          "raw_text": "3/8+2/8=5/8",
+          "normalized_text": "3/8+2/8=5/8",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "5/8",
+          "right_value": "5/8",
+          "reason": null
+        },
+        {
+          "id": 3,
+          "bbox": [
+            17,
+            104,
+            152,
+            159
+          ],
+          "detection_confidence": 0.88168865442276,
+          "ocr_confidence": 0.8670225549827922,
+          "raw_text": "1/3+1/3=2/3",
+          "normalized_text": "1/3+1/3=2/3",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "2/3",
+          "right_value": "2/3",
+          "reason": null
+        },
+        {
+          "id": 4,
+          "bbox": [
+            411,
+            145,
+            583,
+            201
+          ],
+          "detection_confidence": 0.8478899002075195,
+          "ocr_confidence": 0.9153248507242936,
+          "raw_text": "6/10-4/0=2/10",
+          "normalized_text": "6/10-4/0=2/10",
+          "status": "uncertain",
+          "is_correct": null,
+          "left_value": null,
+          "right_value": null,
+          "reason": "算式含除以零，无法判定。"
+        },
+        {
+          "id": 5,
+          "bbox": [
+            212,
+            150,
+            340,
+            201
+          ],
+          "detection_confidence": 0.7303744554519653,
+          "ocr_confidence": 0.9867628216743469,
+          "raw_text": "4/5+1/5=1",
+          "normalized_text": "4/5+1/5=1",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1",
+          "right_value": "1",
+          "reason": null
+        },
+        {
+          "id": 6,
+          "bbox": [
+            16,
+            155,
+            155,
+            207
+          ],
+          "detection_confidence": 0.8069972395896912,
+          "ocr_confidence": 0.882065084847537,
+          "raw_text": "2/4+1/4=3/4",
+          "normalized_text": "2/4+1/4=3/4",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "3/4",
+          "right_value": "3/4",
+          "reason": null
+        },
+        {
+          "id": 7,
+          "bbox": [
+            409,
+            195,
+            560,
+            251
+          ],
+          "detection_confidence": 0.7933628559112549,
+          "ocr_confidence": 0.8881914507259022,
+          "raw_text": "8/9-2/9=6/9",
+          "normalized_text": "8/9-2/9=6/9",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "2/3",
+          "right_value": "2/3",
+          "reason": null
+        },
+        {
+          "id": 8,
+          "bbox": [
+            212,
+            200,
+            352,
+            253
+          ],
+          "detection_confidence": 0.8382985591888428,
+          "ocr_confidence": 0.9709231197834015,
+          "raw_text": "3/7+1/7=47",
+          "normalized_text": "3/7+1/7=47",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "4/7",
+          "right_value": "47",
+          "reason": null
+        },
+        {
+          "id": 9,
+          "bbox": [
+            15,
+            204,
+            140,
+            252
+          ],
+          "detection_confidence": 0.8313275575637817,
+          "ocr_confidence": 0.9435401956240336,
+          "raw_text": "1/2+1/2=1",
+          "normalized_text": "1/2+1/2=1",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1",
+          "right_value": "1",
+          "reason": null
+        },
+        {
+          "id": 10,
+          "bbox": [
+            409,
+            245,
+            546,
+            299
+          ],
+          "detection_confidence": 0.6181259155273438,
+          "ocr_confidence": 0.9523790424520319,
+          "raw_text": "4/5-3/5=1/5",
+          "normalized_text": "4/5-3/5=1/5",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1/5",
+          "right_value": "1/5",
+          "reason": null
+        },
+        {
+          "id": 11,
+          "bbox": [
+            411,
+            246,
+            509,
+            299
+          ],
+          "detection_confidence": 0.6957044005393982,
+          "ocr_confidence": 0.9902523159980774,
+          "raw_text": "4/5-3/5",
+          "normalized_text": "4/5-3/5",
+          "status": "uncertain",
+          "is_correct": null,
+          "left_value": null,
+          "right_value": null,
+          "reason": "算式必须有且只有一个等号。"
+        },
+        {
+          "id": 12,
+          "bbox": [
+            14,
+            249,
+            148,
+            300
+          ],
+          "detection_confidence": 0.7900277376174927,
+          "ocr_confidence": 0.9681644439697266,
+          "raw_text": "2/5+2/5=4/5",
+          "normalized_text": "2/5+2/5=4/5",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "4/5",
+          "right_value": "4/5",
+          "reason": null
+        },
+        {
+          "id": 13,
+          "bbox": [
+            211,
+            249,
+            349,
+            300
+          ],
+          "detection_confidence": 0.797787070274353,
+          "ocr_confidence": 0.9524159864945845,
+          "raw_text": "4/9+2/9=6/9",
+          "normalized_text": "4/9+2/9=6/9",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "2/3",
+          "right_value": "2/3",
+          "reason": null
+        },
+        {
+          "id": 14,
+          "bbox": [
+            411,
+            293,
+            558,
+            349
+          ],
+          "detection_confidence": 0.8298702239990234,
+          "ocr_confidence": 0.9504855925386603,
+          "raw_text": "3/8-2/8=1/8",
+          "normalized_text": "3/8-2/8=1/8",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1/8",
+          "right_value": "1/8",
+          "reason": null
+        },
+        {
+          "id": 15,
+          "bbox": [
+            208,
+            297,
+            353,
+            350
+          ],
+          "detection_confidence": 0.857763946056366,
+          "ocr_confidence": 0.9876797903667797,
+          "raw_text": "7/8-2/8=5/8",
+          "normalized_text": "7/8-2/8=5/8",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "5/8",
+          "right_value": "5/8",
+          "reason": null
+        },
+        {
+          "id": 16,
+          "bbox": [
+            11,
+            299,
+            151,
+            352
+          ],
+          "detection_confidence": 0.861330509185791,
+          "ocr_confidence": 0.919520375403491,
+          "raw_text": "1/6+4/6=5/6",
+          "normalized_text": "1/6+4/6=5/6",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "5/6",
+          "right_value": "5/6",
+          "reason": null
+        },
+        {
+          "id": 17,
+          "bbox": [
+            414,
+            345,
+            554,
+            397
+          ],
+          "detection_confidence": 0.8346364498138428,
+          "ocr_confidence": 0.9232113891177707,
+          "raw_text": "2/8-2/8=0",
+          "normalized_text": "2/8-2/8=0",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "0",
+          "right_value": "0",
+          "reason": null
+        },
+        {
+          "id": 18,
+          "bbox": [
+            8,
+            348,
+            151,
+            398
+          ],
+          "detection_confidence": 0.7995762825012207,
+          "ocr_confidence": 0.9662274609912526,
+          "raw_text": "3/5+1/5=4/5",
+          "normalized_text": "3/5+1/5=4/5",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "4/5",
+          "right_value": "4/5",
+          "reason": null
+        },
+        {
+          "id": 19,
+          "bbox": [
+            206,
+            348,
+            349,
+            400
+          ],
+          "detection_confidence": 0.804539680480957,
+          "ocr_confidence": 0.990032288161191,
+          "raw_text": "4/5-1/5=3/5",
+          "normalized_text": "4/5-1/5=3/5",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "3/5",
+          "right_value": "3/5",
+          "reason": null
+        },
+        {
+          "id": 20,
+          "bbox": [
+            206,
+            397,
+            351,
+            456
+          ],
+          "detection_confidence": 0.8430861234664917,
+          "ocr_confidence": 0.9353785189715299,
+          "raw_text": "5/9-2/9=3/9",
+          "normalized_text": "5/9-2/9=3/9",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1/3",
+          "right_value": "1/3",
+          "reason": null
+        },
+        {
+          "id": 21,
+          "bbox": [
+            414,
+            397,
+            562,
+            455
+          ],
+          "detection_confidence": 0.8082407116889954,
+          "ocr_confidence": 0.9722388495098461,
+          "raw_text": "4/9-2/9=2/9",
+          "normalized_text": "4/9-2/9=2/9",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "2/9",
+          "right_value": "2/9",
+          "reason": null
+        },
+        {
+          "id": 22,
+          "bbox": [
+            6,
+            399,
+            150,
+            451
+          ],
+          "detection_confidence": 0.8186342120170593,
+          "ocr_confidence": 0.9124429821968079,
+          "raw_text": "2/7+4/7=5/6",
+          "normalized_text": "2/7+4/7=5/6",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "6/7",
+          "right_value": "5/6",
+          "reason": null
+        },
+        {
+          "id": 23,
+          "bbox": [
+            4,
+            448,
+            151,
+            507
+          ],
+          "detection_confidence": 0.7980898022651672,
+          "ocr_confidence": 0.9410127780654214,
+          "raw_text": "1/6+5/6=7/6",
+          "normalized_text": "1/6+5/6=7/6",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "1",
+          "right_value": "7/6",
+          "reason": null
+        },
+        {
+          "id": 24,
+          "bbox": [
+            415,
+            451,
+            564,
+            509
+          ],
+          "detection_confidence": 0.778870701789856,
+          "ocr_confidence": 0.9879018598132663,
+          "raw_text": "5/8-5/8=0",
+          "normalized_text": "5/8-5/8=0",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "0",
+          "right_value": "0",
+          "reason": null
+        },
+        {
+          "id": 25,
+          "bbox": [
+            204,
+            454,
+            348,
+            509
+          ],
+          "detection_confidence": 0.7987365126609802,
+          "ocr_confidence": 0.9640010595321655,
+          "raw_text": "2/4-1/4=1/4",
+          "normalized_text": "2/4-1/4=1/4",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1/4",
+          "right_value": "1/4",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "int8",
+      "label": "INT8",
+      "model_bytes": 19616260,
+      "provider": "CPUExecutionProvider",
+      "formulas": [
+        {
+          "id": 1,
+          "bbox": [
+            407,
+            89,
+            556,
+            150
+          ],
+          "detection_confidence": 0.831692636013031,
+          "ocr_confidence": 0.9169973731040955,
+          "raw_text": "6/8-3/8=2/8",
+          "normalized_text": "6/8-3/8=2/8",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "3/8",
+          "right_value": "1/4",
+          "reason": null
+        },
+        {
+          "id": 2,
+          "bbox": [
+            210,
+            91,
+            353,
+            155
+          ],
+          "detection_confidence": 0.8264661431312561,
+          "ocr_confidence": 0.9927306121045892,
+          "raw_text": "3/8+2/8=5/8",
+          "normalized_text": "3/8+2/8=5/8",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "5/8",
+          "right_value": "5/8",
+          "reason": null
+        },
+        {
+          "id": 3,
+          "bbox": [
+            17,
+            104,
+            152,
+            159
+          ],
+          "detection_confidence": 0.88168865442276,
+          "ocr_confidence": 0.8821655511856079,
+          "raw_text": "1/3+1/3=2/3",
+          "normalized_text": "1/3+1/3=2/3",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "2/3",
+          "right_value": "2/3",
+          "reason": null
+        },
+        {
+          "id": 4,
+          "bbox": [
+            411,
+            145,
+            583,
+            201
+          ],
+          "detection_confidence": 0.8478899002075195,
+          "ocr_confidence": 0.9433978671828905,
+          "raw_text": "6/10-4/0=2/0",
+          "normalized_text": "6/10-4/0=2/0",
+          "status": "uncertain",
+          "is_correct": null,
+          "left_value": null,
+          "right_value": null,
+          "reason": "算式含除以零，无法判定。"
+        },
+        {
+          "id": 5,
+          "bbox": [
+            212,
+            150,
+            340,
+            201
+          ],
+          "detection_confidence": 0.7303744554519653,
+          "ocr_confidence": 0.9926150176260207,
+          "raw_text": "4/5+1/5=1",
+          "normalized_text": "4/5+1/5=1",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1",
+          "right_value": "1",
+          "reason": null
+        },
+        {
+          "id": 6,
+          "bbox": [
+            16,
+            155,
+            155,
+            207
+          ],
+          "detection_confidence": 0.8069972395896912,
+          "ocr_confidence": 0.9254184256900441,
+          "raw_text": "2/4+1/4=3/4",
+          "normalized_text": "2/4+1/4=3/4",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "3/4",
+          "right_value": "3/4",
+          "reason": null
+        },
+        {
+          "id": 7,
+          "bbox": [
+            409,
+            195,
+            560,
+            251
+          ],
+          "detection_confidence": 0.7933628559112549,
+          "ocr_confidence": 0.97239980914376,
+          "raw_text": "8/9-2/9=6/9",
+          "normalized_text": "8/9-2/9=6/9",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "2/3",
+          "right_value": "2/3",
+          "reason": null
+        },
+        {
+          "id": 8,
+          "bbox": [
+            212,
+            200,
+            352,
+            253
+          ],
+          "detection_confidence": 0.8382985591888428,
+          "ocr_confidence": 0.9813941299915314,
+          "raw_text": "3/7+1/7=47",
+          "normalized_text": "3/7+1/7=47",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "4/7",
+          "right_value": "47",
+          "reason": null
+        },
+        {
+          "id": 9,
+          "bbox": [
+            15,
+            204,
+            140,
+            252
+          ],
+          "detection_confidence": 0.8313275575637817,
+          "ocr_confidence": 0.9250758488972982,
+          "raw_text": "1/2+1/2=1",
+          "normalized_text": "1/2+1/2=1",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1",
+          "right_value": "1",
+          "reason": null
+        },
+        {
+          "id": 10,
+          "bbox": [
+            409,
+            245,
+            546,
+            299
+          ],
+          "detection_confidence": 0.6181259155273438,
+          "ocr_confidence": 0.9499093023213473,
+          "raw_text": "4/5-3/5=1/5",
+          "normalized_text": "4/5-3/5=1/5",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1/5",
+          "right_value": "1/5",
+          "reason": null
+        },
+        {
+          "id": 11,
+          "bbox": [
+            411,
+            246,
+            509,
+            299
+          ],
+          "detection_confidence": 0.6957044005393982,
+          "ocr_confidence": 0.9809997848102024,
+          "raw_text": "4/5-3/5",
+          "normalized_text": "4/5-3/5",
+          "status": "uncertain",
+          "is_correct": null,
+          "left_value": null,
+          "right_value": null,
+          "reason": "算式必须有且只有一个等号。"
+        },
+        {
+          "id": 12,
+          "bbox": [
+            14,
+            249,
+            148,
+            300
+          ],
+          "detection_confidence": 0.7900277376174927,
+          "ocr_confidence": 0.9918656782670454,
+          "raw_text": "2/5+2/5=4/5",
+          "normalized_text": "2/5+2/5=4/5",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "4/5",
+          "right_value": "4/5",
+          "reason": null
+        },
+        {
+          "id": 13,
+          "bbox": [
+            211,
+            249,
+            349,
+            300
+          ],
+          "detection_confidence": 0.797787070274353,
+          "ocr_confidence": 0.9844630902463739,
+          "raw_text": "4/9+2/9=6/9",
+          "normalized_text": "4/9+2/9=6/9",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "2/3",
+          "right_value": "2/3",
+          "reason": null
+        },
+        {
+          "id": 14,
+          "bbox": [
+            411,
+            293,
+            558,
+            349
+          ],
+          "detection_confidence": 0.8298702239990234,
+          "ocr_confidence": 0.9010941207408905,
+          "raw_text": "3/8-2/8=18",
+          "normalized_text": "3/8-2/8=18",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "1/8",
+          "right_value": "18",
+          "reason": null
+        },
+        {
+          "id": 15,
+          "bbox": [
+            208,
+            297,
+            353,
+            350
+          ],
+          "detection_confidence": 0.857763946056366,
+          "ocr_confidence": 0.9866845120083202,
+          "raw_text": "7/8-2/8=5/8",
+          "normalized_text": "7/8-2/8=5/8",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "5/8",
+          "right_value": "5/8",
+          "reason": null
+        },
+        {
+          "id": 16,
+          "bbox": [
+            11,
+            299,
+            151,
+            352
+          ],
+          "detection_confidence": 0.861330509185791,
+          "ocr_confidence": 0.9910585013302889,
+          "raw_text": "1/6+4/6=5/6",
+          "normalized_text": "1/6+4/6=5/6",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "5/6",
+          "right_value": "5/6",
+          "reason": null
+        },
+        {
+          "id": 17,
+          "bbox": [
+            414,
+            345,
+            554,
+            397
+          ],
+          "detection_confidence": 0.8346364498138428,
+          "ocr_confidence": 0.9547786249054803,
+          "raw_text": "2/8-2/8=0",
+          "normalized_text": "2/8-2/8=0",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "0",
+          "right_value": "0",
+          "reason": null
+        },
+        {
+          "id": 18,
+          "bbox": [
+            8,
+            348,
+            151,
+            398
+          ],
+          "detection_confidence": 0.7995762825012207,
+          "ocr_confidence": 0.9569832032377069,
+          "raw_text": "3/5+1/5=4/5",
+          "normalized_text": "3/5+1/5=4/5",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "4/5",
+          "right_value": "4/5",
+          "reason": null
+        },
+        {
+          "id": 19,
+          "bbox": [
+            206,
+            348,
+            349,
+            400
+          ],
+          "detection_confidence": 0.804539680480957,
+          "ocr_confidence": 0.9803492372686212,
+          "raw_text": "4/5-1/5=3/5",
+          "normalized_text": "4/5-1/5=3/5",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "3/5",
+          "right_value": "3/5",
+          "reason": null
+        },
+        {
+          "id": 20,
+          "bbox": [
+            206,
+            397,
+            351,
+            456
+          ],
+          "detection_confidence": 0.8430861234664917,
+          "ocr_confidence": 0.9418039755387739,
+          "raw_text": "5/9-2/9=3/9",
+          "normalized_text": "5/9-2/9=3/9",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1/3",
+          "right_value": "1/3",
+          "reason": null
+        },
+        {
+          "id": 21,
+          "bbox": [
+            414,
+            397,
+            562,
+            455
+          ],
+          "detection_confidence": 0.8082407116889954,
+          "ocr_confidence": 0.9370778636498884,
+          "raw_text": "4/9-2/9=2/9",
+          "normalized_text": "4/9-2/9=2/9",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "2/9",
+          "right_value": "2/9",
+          "reason": null
+        },
+        {
+          "id": 22,
+          "bbox": [
+            6,
+            399,
+            150,
+            451
+          ],
+          "detection_confidence": 0.8186342120170593,
+          "ocr_confidence": 0.9547502181746743,
+          "raw_text": "2/7+4/7=5/6",
+          "normalized_text": "2/7+4/7=5/6",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "6/7",
+          "right_value": "5/6",
+          "reason": null
+        },
+        {
+          "id": 23,
+          "bbox": [
+            4,
+            448,
+            151,
+            507
+          ],
+          "detection_confidence": 0.7980898022651672,
+          "ocr_confidence": 0.9728573073040355,
+          "raw_text": "1/6+5/6=7/6",
+          "normalized_text": "1/6+5/6=7/6",
+          "status": "incorrect",
+          "is_correct": false,
+          "left_value": "1",
+          "right_value": "7/6",
+          "reason": null
+        },
+        {
+          "id": 24,
+          "bbox": [
+            415,
+            451,
+            564,
+            509
+          ],
+          "detection_confidence": 0.778870701789856,
+          "ocr_confidence": 0.9948960608906217,
+          "raw_text": "5/8-5/8=0",
+          "normalized_text": "5/8-5/8=0",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "0",
+          "right_value": "0",
+          "reason": null
+        },
+        {
+          "id": 25,
+          "bbox": [
+            204,
+            454,
+            348,
+            509
+          ],
+          "detection_confidence": 0.7987365126609802,
+          "ocr_confidence": 0.9535535032098944,
+          "raw_text": "2/4-1/4=1/4",
+          "normalized_text": "2/4-1/4=1/4",
+          "status": "correct",
+          "is_correct": true,
+          "left_value": "1/4",
+          "right_value": "1/4",
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "timings": {
+    "load_ms": 3088.692199999059,
+    "warmup_ms": 1892.981699998927,
+    "detection_ms": 42.78689999773633,
+    "ocr_ms": {
+      "fp32": 1151.985100001184,
+      "int8": 1200.8120000027702
+    },
+    "processing_ms": 2398.5060999984853,
+    "description": "耗时单位为毫秒。加载和预热仅记录本次调用发生的操作；检测和 OCR 各自计时，OCR 包含预处理、推理与解码。处理总耗时包含检测、裁切、OCR 和判题，不包含加载、预热或等待推理锁。"
+  }
+}
