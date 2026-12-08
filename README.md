@@ -40,3 +40,29 @@
 | `reports/` | 验证和实验报告 |
 
 设计与实施计划位于 `docs/`。
+
+## 启动和使用
+
+准备好依赖和本地资源后，在仓库根目录运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+也可以运行 `.\scripts\start_local.ps1`，用 `-Port 8502` 指定其他端口。在浏览器打开 `http://127.0.0.1:8501`。程序从本仓库运行，不导入任何源工程的代码。
+
+1. 在侧栏上传一张图片，或选择示例 `10.jpg`、`103.jpg`。
+2. 选择 FP32、INT8 或「对比」，确认阈值后点击「开始识别」。对比模式复用同一次检测和同一组裁图。
+3. 在「识别结果」查看彩框、逐题判定、原始裁图和置信度。在「模型对比」查看模型大小和本次实际耗时。
+4. 在「反馈与下载」下载 JSON、适用于电子表格的 CSV，或生成包含标注图的 ZIP。人工反馈单独写入 `outputs/feedback/`，不会覆盖原预测；原预测记录保存在 `outputs/jobs/`。
+
+单次耗时不能作为性能基准。OCR 置信度不等于识别准确率；判题只依据识别到的文字。首次运行会加载并预热本地模型，后续识别复用这些模型。界面检查资源文件是否存在；完整的 SHA-256 核对在运行准备脚本时执行。替换本地模型后，应重新准备资源并重启应用。
+
+## 本地验收
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe scripts/smoke_inference.py
+```
+
+第二条命令用两个示例运行真实的 CPU 检测与 OCR，将结果写入 `outputs/smoke_results.json`。启动界面后，可以用示例检验对比结果、逐题裁图、下载和人工反馈；切换示例、模型或阈值后，界面应清除上一次结果。应用异常可查阅 `outputs/logs/app.log`。资源和运行环境的复用来源见 [资源与运行环境复用记录](docs/reuse-provenance.md)。

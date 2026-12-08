@@ -1,0 +1,33 @@
+# 资源与运行环境复用记录
+
+部署使用已有的本地模型和样本。资源准备脚本只读取来源工程，校验后将需要的资源复制到本仓库。应用运行时只使用这些副本，不导入来源工程的 Python 代码，不下载替代模型。
+
+| 项目 | 来源工程内相对路径 | 部署位置 |
+| --- | --- | --- |
+| ModelAdjust | `models/yolo/best.pt` | `assets/models/yolo.pt`（Y2-geometry-2） |
+| ModelCompression | `experiments/baseline/baseline-fp32/model.onnx` | `assets/models/ocr_fp32.onnx` |
+| ModelCompression | `experiments/quantization/int8-weights/model.onnx` | `assets/models/ocr_int8.onnx` |
+| ModelCompression | `data/inference.yml` | `assets/models/inference.yml` |
+| ModelAdjust | `datasets_oriented/yolo/images/test/10.jpg` | `assets/examples/10.jpg` |
+| ModelAdjust | `datasets_oriented/yolo/images/test/103.jpg` | `assets/examples/103.jpg` |
+
+默认来源根目录为 `E:/impfile/imp/DeepLearning/exp3/ModelAdjust` 和 `E:/impfile/imp/DeepLearning/ModelCompression`，可用准备脚本的 `--adjust-root` 与 `--compression-root` 覆写。准备脚本记录文件大小、SHA-256 与可匹配的来源清单条目，见 [部署资源清单](../assets/manifest.json)。模型和样本副本不随 Git 提交。界面检查文件是否存在，重新运行准备脚本会校验来源、重建副本并核对副本的哈希。
+
+OCR 沿用导出配置中的字符字典和原模型的 BGR 缩放、归一化、右侧补零及 CTC 解码方式。部署新增共享检测、逐题判定、界面、反馈和导出。YOLO 推理明确选择 CPU；两个 OCR 模型使用 `CPUExecutionProvider`。
+
+以下版本是本项目本地验收所观察到的运行环境，`requirements.txt` 保留各依赖的兼容版本范围。这次验收使用的 `.venv` 设置了 `include-system-site-packages = true`，可读取既有训练环境中的库；未改动既有训练环境。
+
+| 组件 | 本地验收版本 |
+| --- | --- |
+| Python | 3.12.14 |
+| Streamlit | 1.68.0 |
+| PyTorch | 2.14.0+cu130 |
+| Ultralytics | 8.4.163 |
+| ONNX Runtime | 1.32.0 |
+| OpenCV | 5.0.0.93 |
+| NumPy | 2.2.6 |
+| Pillow | 12.3.0 |
+| PyYAML | 6.0.2 |
+| pytest | 9.2.0 |
+
+PyTorch 的安装版本包含 CUDA 支持，部署仍按 CPU 配置运行。

@@ -149,7 +149,8 @@ class FormulaPipeline:
             "job_id": str(uuid4()),
             "image": {"width": width, "height": height},
             "detector": {
-                "model": YOLO_MODEL_PATH.name,
+                "model": "Y2-geometry-2",
+                "filename": YOLO_MODEL_PATH.name,
                 "device": DEFAULT_DEVICE,
                 "conf": float(conf),
                 "imgsz": DEFAULT_IMGSZ,

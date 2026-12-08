@@ -70,6 +70,7 @@ def test_onnx_session_uses_cpu_and_matches_inputs_to_outputs(
         def __init__(self, path, *, sess_options, providers) -> None:
             assert path == str(model)
             assert sess_options.intra_op_num_threads == 4
+            assert sess_options.log_severity_level == 3
             assert providers == ["CPUExecutionProvider"]
 
         def get_inputs(self):
@@ -100,6 +101,30 @@ def test_onnx_session_uses_cpu_and_matches_inputs_to_outputs(
     assert run_batches == [(2, 3, 48, 320)]
     assert ocr.model_bytes == len(b"local model")
     assert ocr.provider == "CPUExecutionProvider"
+
+
+def test_ocr_limits_batch_size_and_retains_recognition_order() -> None:
+    sizes: list[int] = []
+
+    def run(names, inputs):
+        batch = inputs["x"]
+        sizes.append(batch.shape[0])
+        output = np.zeros((batch.shape[0], 1, 3), dtype=np.float32)
+        output[:, 0, 1] = (batch[:, 0, 0, 0] + 1.0) / 2.0
+        return [output]
+
+    ocr = OnnxOcr.__new__(OnnxOcr)
+    ocr._characters = ("blank", "7", " ")
+    ocr._input_name = "x"
+    ocr._output_name = "scores"
+    ocr._session = SimpleNamespace(run=run)
+    crops = [np.full((10, 10, 3), value, dtype=np.uint8) for value in range(1, 36)]
+
+    recognized = ocr.recognize(crops)
+
+    assert sizes == [16, 16, 3]
+    assert [item.text for item in recognized] == ["7"] * 35
+    assert [item.confidence for item in recognized] == pytest.approx(np.arange(1, 36) / 255)
 
 
 def _oriented_image() -> bytes:

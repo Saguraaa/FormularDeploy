@@ -16,6 +16,7 @@ from .images import BgrImage, validate_bgr
 IMAGE_HEIGHT = 48
 MIN_IMAGE_WIDTH = 320
 MAX_IMAGE_WIDTH = 3200
+MAX_BATCH_SIZE = 16
 FloatArray = NDArray[np.float32]
 
 
@@ -103,6 +104,7 @@ class OnnxOcr:
         self._characters = load_characters(dictionary_path)
         options = ort.SessionOptions()
         options.intra_op_num_threads = 4
+        options.log_severity_level = 3
         self._session = ort.InferenceSession(
             str(model_path), sess_options=options, providers=["CPUExecutionProvider"]
         )
@@ -117,11 +119,13 @@ class OnnxOcr:
 
     def recognize(self, images: Sequence[BgrImage]) -> list[Recognition]:
         """Recognize crops in their original order."""
-        if not images:
-            return []
-        batch = make_batch(images)
-        (output,) = self._session.run([self._output_name], {self._input_name: batch})
-        decoded = decode_ctc(output, self._characters)
-        if len(decoded) != len(images):
-            raise ValueError("OCR 输出批次大小与输入图片数不一致。")
-        return decoded
+        recognized: list[Recognition] = []
+        for start in range(0, len(images), MAX_BATCH_SIZE):
+            crops = images[start : start + MAX_BATCH_SIZE]
+            batch = make_batch(crops)
+            (output,) = self._session.run([self._output_name], {self._input_name: batch})
+            decoded = decode_ctc(output, self._characters)
+            if len(decoded) != len(crops):
+                raise ValueError("OCR 输出批次大小与输入图片数不一致。")
+            recognized.extend(decoded)
+        return recognized

@@ -1,6 +1,7 @@
 """Detect and order arithmetic regions using the local YOLO model."""
 
 import math
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -22,6 +23,8 @@ class YoloDetector:
         if not model_path.is_file():
             raise FileNotFoundError(f"缺少 YOLO 模型：{model_path}。请先运行资源准备脚本。")
 
+        # Ultralytics reads this during import; dependencies are managed locally.
+        os.environ["YOLO_AUTOINSTALL"] = "false"
         from ultralytics import YOLO
 
         self._model = YOLO(str(model_path))
