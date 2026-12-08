@@ -59,7 +59,7 @@ ASSETS = (
     ),
 )
 
-PATH_KEYS = ("path", "file", "filename", "name", "relative_path", "model_path")
+PATH_KEYS = ("path", "file", "filename", "name", "relative_path", "model_path", "model")
 DIGEST_KEYS = ("sha256", "hash", "checksum", "file_sha256", "model_sha256", "onnx_sha256")
 
 
