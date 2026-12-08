@@ -1,0 +1,26 @@
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+/build/
+/dist/
+
+# Models and prepared example images are copied from the source projects.
+/assets/models/
+/assets/examples/*.jpg
+*.pt
+*.pth
+*.onnx
+*.onnx_data
+*.safetensors
+*.engine
+
+# Runtime output and local documents.
+/outputs/*
+!/outputs/.gitkeep
+*.doc
+*.docx
+/.streamlit/secrets.toml

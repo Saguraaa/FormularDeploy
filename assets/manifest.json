@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "path": "assets/models/yolo.pt",
+      "source": {
+        "root": "adjust",
+        "path": "models/yolo/best.pt"
+      },
+      "bytes": 5453850,
+      "sha256": "231f4cf814235b2fdaeefe393b755722b1482945c2ff151e57d05f849a7f933b",
+      "source_manifests": [
+        "models/manifest.json"
+      ]
+    },
+    {
+      "path": "assets/models/ocr_fp32.onnx",
+      "source": {
+        "root": "compression",
+        "path": "experiments/baseline/baseline-fp32/model.onnx"
+      },
+      "bytes": 76523090,
+      "sha256": "d683a7f29266c523073f249ba2ee1814cbeea2360dac37eb6ab4c8beaf7b8d4c",
+      "source_manifests": []
+    },
+    {
+      "path": "assets/models/ocr_int8.onnx",
+      "source": {
+        "root": "compression",
+        "path": "experiments/quantization/int8-weights/model.onnx"
+      },
+      "bytes": 19616260,
+      "sha256": "8dc81875ad9f9d7e59ded77c638b92965f5bfb1736834dff66374a8691d417f1",
+      "source_manifests": []
+    },
+    {
+      "path": "assets/models/inference.yml",
+      "source": {
+        "root": "compression",
+        "path": "data/inference.yml"
+      },
+      "bytes": 169331,
+      "sha256": "9beddce74c8863aa08a341c9becf7f35d994df987a67601d8401309e5c9c313b",
+      "source_manifests": []
+    },
+    {
+      "path": "assets/examples/10.jpg",
+      "source": {
+        "root": "adjust",
+        "path": "datasets_oriented/yolo/images/test/10.jpg"
+      },
+      "bytes": 53751,
+      "sha256": "5aca3ae3c5aa806f0a9ba06f0653d01470e95dece63f2e02da5483c1ce486264",
+      "source_manifests": []
+    },
+    {
+      "path": "assets/examples/103.jpg",
+      "source": {
+        "root": "adjust",
+        "path": "datasets_oriented/yolo/images/test/103.jpg"
+      },
+      "bytes": 105643,
+      "sha256": "a338289f9b678de5731e82e62d9cb48a9e976a6d4a61faeb4598f14fdabfe348",
+      "source_manifests": []
+    }
+  ]
+}
