@@ -11,7 +11,7 @@
 | ModelAdjust | `datasets_oriented/yolo/images/test/10.jpg` | `assets/examples/10.jpg` |
 | ModelAdjust | `datasets_oriented/yolo/images/test/103.jpg` | `assets/examples/103.jpg` |
 
-默认来源根目录为 `E:/impfile/imp/DeepLearning/exp3/ModelAdjust` 和 `E:/impfile/imp/DeepLearning/ModelCompression`，可用准备脚本的 `--adjust-root` 与 `--compression-root` 覆写。准备脚本记录文件大小、SHA-256 与可匹配的来源清单条目，见 [部署资源清单](../assets/manifest.json)。模型和样本副本不随 Git 提交。界面检查文件是否存在，重新运行准备脚本会校验来源、重建副本并核对副本的哈希。
+默认来源根目录为 `E:/impfile/imp/DeepLearning/exp3/ModelAdjust` 和 `E:/impfile/imp/DeepLearning/ModelCompression`，可用准备脚本的 `--adjust-root` 与 `--compression-root` 覆写。准备脚本记录文件大小、SHA-256 与可匹配的来源清单条目，见 [部署资源清单](../assets/manifest.json)。三个模型通过 Git LFS 分发，字典和两张示例图随 Git 提交。`scripts/verify_assets.py` 根据清单校验检出的副本，无需访问来源工程。维护者也可以重新运行准备脚本，从来源重建副本。
 
 OCR 沿用导出配置中的字符字典和原模型的 BGR 缩放、归一化、右侧补零及 CTC 解码方式。部署新增共享检测、逐题判定、界面、反馈和导出。YOLO 推理明确选择 CPU；两个 OCR 模型使用 `CPUExecutionProvider`。
 

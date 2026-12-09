@@ -117,6 +117,21 @@ def test_example_inference_feedback_and_config_changes(app) -> None:
     assert len(pipeline.calls) == 2
 
 
+def test_missing_example_disables_inference_when_models_are_present(
+    app, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    at, pipeline, outputs = app
+    monkeypatch.setattr(ui, "EXAMPLES_DIR", tmp_path / "missing_examples")
+
+    at.run()
+
+    assert not at.exception
+    assert any("无法读取示例 10.jpg" in item.value for item in at.error)
+    assert next(button for button in at.button if button.label == "开始识别").disabled
+    assert not pipeline.calls
+    assert not outputs.exists()
+
+
 def test_reports_model_absence_and_inference_errors(app, monkeypatch: pytest.MonkeyPatch) -> None:
     at, pipeline, outputs = app
     monkeypatch.setattr(ui, "missing_model_files", lambda: ["yolo.pt"])

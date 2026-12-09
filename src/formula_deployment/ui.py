@@ -23,7 +23,7 @@ from .ui_results import render_result
 
 _MODES = {"FP32": ("fp32",), "INT8": ("int8",), "对比": ("fp32", "int8")}
 _EXAMPLES = ("10.jpg", "103.jpg")
-_PREPARE_COMMAND = r".\.venv\Scripts\python.exe scripts/prepare_assets.py"
+_LFS_COMMAND = "git lfs pull"
 _FINGERPRINT_KEY = "formula_input_fingerprint"
 _RESULT_KEY = "formula_run"
 
@@ -48,7 +48,9 @@ def _read_example(filename: str) -> bytes:
     try:
         return path.read_bytes()
     except OSError as error:
-        raise ValueError(f"无法读取示例 {filename}，请先运行资源准备命令。") from error
+        raise ValueError(
+            f"无法读取示例 {filename}。示例图片随 Git 仓库检出，请检查检出是否完整。"
+        ) from error
 
 
 def _update_input(
@@ -95,9 +97,10 @@ def main() -> None:
         st.subheader("本地模型")
         if missing:
             st.error("缺少本地资源：" + "、".join(missing))
-            st.code(_PREPARE_COMMAND, language="powershell")
+            st.caption("请先在仓库根目录拉取 Git LFS 资源。")
+            st.code(_LFS_COMMAND, language="bash")
         else:
-            st.success("YOLO、FP32、INT8 和 OCR 字典已就绪。")
+            st.success("已找到 YOLO、FP32、INT8 和 OCR 字典文件。")
 
     selected = _MODES[mode]
     _update_input(data, selected, conf)
@@ -105,8 +108,6 @@ def main() -> None:
     image = state["image"] if state is not None else None
     if source_error is not None:
         st.error(source_error)
-        if not missing:
-            st.code(_PREPARE_COMMAND, language="powershell")
     elif data is None:
         st.info("请上传一张图片，或在侧栏切换到示例。")
     elif image is None:

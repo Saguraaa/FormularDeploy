@@ -8,19 +8,29 @@ __pycache__/
 /build/
 /dist/
 
-# Models and prepared example images are copied from the source projects.
-/assets/models/
-/assets/examples/*.jpg
+# Ignore training artifacts except for the three deployment models below.
 *.pt
 *.pth
 *.onnx
 *.onnx_data
 *.safetensors
 *.engine
+/assets/models/*
+!/assets/models/yolo.pt
+!/assets/models/ocr_fp32.onnx
+!/assets/models/ocr_int8.onnx
+!/assets/models/inference.yml
+/assets/examples/*
+!/assets/examples/.gitkeep
+!/assets/examples/10.jpg
+!/assets/examples/103.jpg
 
 # Runtime output and local documents.
 /outputs/*
 !/outputs/.gitkeep
 *.doc
 *.docx
+~$*
+~[Ww][Rr][Ll]*.tmp
+/.idea/
 /.streamlit/secrets.toml

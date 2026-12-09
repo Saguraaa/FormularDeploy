@@ -1,0 +1,6 @@
+apps:
+  - port: 8501
+    run: "bash scripts/start_cloudstudio.sh"
+    root: "."
+    name: "算式识别"
+    mainPort: true
